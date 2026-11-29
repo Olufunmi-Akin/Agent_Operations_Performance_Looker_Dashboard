@@ -1,52 +1,38 @@
-# Internship_Task_4
+# User Operations & Performance Dashboard (Looker)
 
-### Task : Create a Dashboard to Summarize Agent Data (User Operations & Performance Dashboard)
+**Tools Used:** Looker (Pro Data Model — users_all Explore) • Operational BI • GitHub 
 
-### Objective 
-This task involves building a dashboard in Looker that summarizes key metrics and attributes related to agents and users. The dashboard would include relevant filters, user segmentation, and performance indicators. The purpose is to provide a centralized view of agent distribution, stock holding, product sales, and role-based breakdowns.
+**Data Confidentiality Note:** Because this dashboard was built using live corporate data models during a Data Analytics Internship, proprietary dashboard screenshots and user-level records are omitted to maintain strict company data privacy. All data architecture, interactive filter logic, KPI definitions, and operational impact are documented below. 
 
-### Data Sources
-Explore: users_all from the Pro model
-- The data includes agent/user details, location hierarchy, stock levels, and role assignments.
-- Dimensions such as location, role, and created date are available for filtering and slicing the data.
-- The Explore includes connections to related entities like stock, product sales, and user attributes (e.g., Angaza ID, archived status).
+### Project Objective
 
-### Tools Used
-- Looker
+The goal of this project was to design and deploy a centralized **User Operations & Performance Dashboard** in Looker that consolidates agent distribution, field inventory/stock holdings, product sales, and role-based user segmentation into a single self-service reporting hub for operations and data teams. 
 
-### Scope
-This task requires creation of a dashboard from the users_all Explore in the Pro model that enables stakeholders to analyze agent and user data across locations and roles.
-Dashboard Requirements:
+### Data Source & Architecture
 
-🎛️ Filters:
-- Location — including:
- - Country
- - Zone
- - Region
- - Area
-- Created date
-- User Angaza ID
-- Number of stock held
-- Role
-- Is archived or not
+* **Explore & Model:** users_all Explore within Looker's **Pro Data Model**.
+* **Entity Relationships:** Joins core agent/user profiles (including **Angaza ID**, role assignments, creation dates, and archived status) with nested geographical hierarchies, field stock levels, and product sales records.
 
-📊 Metrics to include:
-- Number of users per role
-- Number of stocks held
-- Number of users per country
-- Number of products sold
-- Number of prospects
-- Number of data team members that exist as users
-  
-### Expected Impact:
-This dashboard will:
-- Provide visibility into agent and user distribution by geography and role.
-- Help monitor stock held and product sales at a user level.
-- Enable the data team and other stakeholders to identify:
- - The number of prospects
- - Which users are data team members
-- Support operational planning, hiring decisions, and performance evaluation.
+### Dashboard Architecture & Interactive Filters
 
-### Deliverables:
-User Operations & Performance Dashboard
+Engineered dynamic cross-filtering controls enabling stakeholders to slice operational metrics from global country views down to individual field agents: 
 
+* **Multi-Level Geographical Hierarchy:** Country → Zone → Region → Area
+* **User & Lifecycle Attributes:** Role, Created Date, User Angaza ID, and Archived Status (Active vs. Archived)
+* **Inventory Thresholds:** Number of Stock Held
+
+### Core KPIs & Visualizations Included
+
+1. **Workforce & Role Segmentation:** Total users broken down by **Role** and **Country**, plus dedicated visibility into internal **Data Team** user accounts.
+2. **Sales & Pipeline Activity:** Total **Products Sold** and total active **Prospects** tracked across territories.
+3. **Field Inventory Oversight:** Total **Stock Held** across agents and regions to monitor inventory allocation and prevent stockouts or idle stock.
+
+### Key Deliverable
+
+* **User Operations & Performance Dashboard:** An interactive, production-ready Looker dashboard built on the users_all Explore for cross-functional operational monitoring.
+
+### Business Impact
+
+* **End-to-End Field Visibility:** Unified user demographics, regional hierarchies, stock holdings, and sales output into one centralized source of truth.
+* **Improved Inventory & Workforce Planning:** Enabled operations managers to monitor agent-level stock distribution, identify prospect pipelines, and support hiring and territory allocation decisions.
+* **Audit & Governance Support:** Provided the data team with instant filtering on archived accounts, Angaza IDs, and internal team profiles for cleaner user governance.
